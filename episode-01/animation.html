@@ -42,7 +42,7 @@ button{border:1px solid #ffffff55;border-radius:22px;padding:8px 11px;background
   <div id="caption"></div><div id="flash"></div><div id="grade"></div><div id="grain"></div>
   <div id="endcard">ОБРАТНЫЙ КАДР<small>ПРОДОЛЖЕНИЕ СЛЕДУЕТ</small></div>
   <div id="debug"><h3>ДИАГНОСТИКА ГОЛОСОВ</h3><div id="tracklist"></div><button id="debugclose">ЗАКРЫТЬ</button></div>
-  <div id="startscreen"><div id="startcard"><div class="eyebrow">A 3D STORY ANIMATION</div><strong>ОБРАТНЫЙ КАДР</strong><p>НОЧНОЙ ПРОТОКОЛ · ЧАСТЬ 01<br>КАЙ ПРОТИВ ВЕСПЕРА<br>НОВЫЕ ПЕРСОНАЖИ · НОВАЯ ПОСТАНОВКА</p><button id="startgo">▶ НАЧАТЬ ЭПИЗОД</button><small id="startstatus">ПРОВЕРКА 11 ОРИГИНАЛЬНЫХ MP3 ИЗ GITHUB…</small></div></div>
+  <div id="startscreen"><div id="startcard"><div class="eyebrow">A 3D STORY ANIMATION</div><strong>ОБРАТНЫЙ КАДР</strong><p>НОЧНОЙ ПРОТОКОЛ · ЧАСТЬ 01<br>КАЙ ПРОТИВ ВЕСПЕРА<br>НОВЫЕ ПЕРСОНАЖИ · НОВАЯ ПОСТАНОВКА</p><button id="startgo">▶ НАЧАТЬ ЭПИЗОД</button><small id="startstatus">ПРОВЕРКА 11 MP3 И ПОДГОТОВКА НОВОЙ ОЗВУЧКИ…</small></div></div>
   <div id="controls"><button id="audio">🔊 ЗВУК: ВКЛ</button><button id="pause">Ⅱ ПАУЗА</button><button id="restart">↺ СНАЧАЛА</button><button id="diag">AUDIO</button></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
@@ -698,14 +698,34 @@ const voicePlan=[
  {at:49.15,duration:4.284,role:'vesper',label:'ВЕСПЕР',text:'Невозможно. Ты должен был упасть.',key:'vesper_shocked'},
  {at:56.10,duration:2.299,role:'kai',label:'КАЙ',text:'Я вернулся на три секунды назад.',key:'zero_returned'},
  {at:60.15,duration:3.213,role:'kai',label:'КАЙ',text:'Кажется... я могу изменить исход.',key:'zero_outcome'},
- {at:64.55,duration:2.247,role:'narrator',label:'ДИКТОР',text:'Но это было только начало.',key:'announcer_end'}
+ {at:5.00,duration:3.25,role:'commentator',label:'КОММЕНТАТОР',text:'Сегодня на арене может случиться казнь. Веспер не оставляет соперникам шансов.',tts:true},
+ {at:17.20,duration:1.75,role:'kai',label:'НОЛЬ',text:'Тогда не промахнись.',tts:true},
+ {at:21.45,duration:3.10,role:'commentator',label:'КОММЕНТАТОР',text:'Первый удар! Ноль даже не успел поднять защиту!',tts:true},
+ {at:28.15,duration:1.95,role:'kai',label:'НОЛЬ',text:'Вставай... ВСТАВАЙ!',tts:true},
+ {at:34.10,duration:3.10,role:'narrator',label:'ДИКТОР',text:'Но время не вернуло боль. Оно вернуло ему выбор.',tts:true},
+ {at:39.25,duration:2.70,role:'commentator',label:'КОММЕНТАТОР',text:'Он поднялся! Такого ещё не было!',tts:true},
+ {at:45.35,duration:2.60,role:'commentator',label:'КОММЕНТАТОР',text:'Он видит атаку! Он читает движение Веспера!',tts:true},
+ {at:53.55,duration:2.40,role:'narrator',label:'ДИКТОР',text:'Система арены зафиксировала невозможное событие.',tts:true},
+ {at:58.50,duration:1.50,role:'commentator',label:'КОММЕНТАТОР',text:'Он вернулся?!',tts:true},
+ {at:64.55,duration:2.247,role:'narrator',label:'ДИКТОР',text:'Но это было только начало.',key:'announcer_end'},
+ {at:66.95,duration:2.20,role:'vesper',label:'ВЕСПЕР',text:'Ты заставил меня разбудить броню.',tts:true},
+ {at:70.20,duration:3.90,role:'vesper',label:'ВЕСПЕР',text:'Ты думал, что это была моя настоящая сила? Нет. Это был разогрев.',tts:true},
+ {at:74.45,duration:1.95,role:'kai',label:'НОЛЬ',text:'Тогда хватит разминки.',tts:true},
+ {at:76.65,duration:3.50,role:'narrator',label:'ДИКТОР',text:'Предупреждение. Энергетический контур Веспера превышает лимит арены.',tts:true},
+ {at:80.25,duration:3.25,role:'commentator',label:'КОММЕНТАТОР',text:'Он идёт прямо на него! Ноль, уходи!',tts:true},
+ {at:83.65,duration:2.15,role:'vesper',label:'ВЕСПЕР',text:'Поздно. Ты уже в радиусе.',tts:true},
+ {at:86.00,duration:3.55,role:'kai',label:'НОЛЬ',text:'Не отступлю. Не в этот раз.',tts:true},
+ {at:90.00,duration:2.80,role:'commentator',label:'КОММЕНТАТОР',text:'Что происходит? Осколки... замерли в воздухе!',tts:true},
+ {at:93.00,duration:3.40,role:'narrator',label:'ДИКТОР',text:'Время остановилось. Но кто-то ещё может двигаться.',tts:true},
+ {at:96.50,duration:2.70,role:'vesper',label:'ВЕСПЕР',text:'Кто ты такой?',tts:true}
 ];
 const rawBase='https://raw.githubusercontent.com/sigmaasdasdasd/osadsad/main/';
 function audioSources(file){const encoded=file.split('/').map(encodeURIComponent).join('/');return [rawBase+encoded,'https://cdn.jsdelivr.net/gh/sigmaasdasdasd/osadsad@main/'+encoded,'https://github.com/sigmaasdasdasd/osadsad/raw/refs/heads/main/'+encoded];}
 let readyCount=0,failedCount=0;
 const clips=voicePlan.map((cue,index)=>{
+ if(cue.tts){readyCount++;return {...cue,audio:null,sources:[],sourceIndex:0,ready:true,failed:false,playing:false,spoken:false,synthetic:true};}
  const audio=new Audio();audio.preload='auto';audio.volume=.98;audio.playsInline=true;
- const clip={...cue,audio,sources:audioSources(files[cue.key]),sourceIndex:0,ready:false,failed:false,playing:false,tries:0};
+ const clip={...cue,audio,sources:audioSources(files[cue.key]),sourceIndex:0,ready:false,failed:false,playing:false,tries:0,synthetic:false};
  const markReady=()=>{if(!clip.ready){clip.ready=true;readyCount++;refreshAudioStatus();}};
  const loadSource=()=>{clip.ready=false;clip.audio.src=clip.sources[clip.sourceIndex];clip.audio.load();};
  audio.addEventListener('loadeddata',markReady);audio.addEventListener('canplay',markReady);
@@ -716,14 +736,15 @@ const startStatus=document.getElementById('startstatus'),audioHud=document.getEl
 function refreshAudioStatus(){const text=`АУДИО ${readyCount}/${clips.length} ГОТОВО`+(failedCount?` · ОШИБОК ${failedCount}`:'');if(startStatus)startStatus.textContent=text+' · ПРИ НУЖДЕ ПОПРОБУЮ РЕЗЕРВНЫЕ ЗЕРКАЛА';if(audioHud)audioHud.textContent=`AUDIO · ${readyCount}/${clips.length}`+(failedCount?` · ERR ${failedCount}`:'');if(tracklist)tracklist.innerHTML=clips.map((c)=>`<div class="track"><span>${c.label}: ${c.text.slice(0,44)}</span><b class="${c.ready?'ok':c.failed?'bad':''}">${c.ready?'READY':c.failed?'ERROR':'LOAD'}</b></div>`).join('');}
 refreshAudioStatus();
 function activeClip(t){return clips.find(c=>t>=c.at&&t<c.at+c.duration)||null;}
-let audioOn=true;
-function syncAudio(t){
- for(const c of clips){const local=t-c.at;if(audioOn&&local>=0&&local<c.duration-.025){if(!c.ready||c.failed)continue;const a=c.audio;if(a.paused){try{a.currentTime=Math.max(0,local);const p=a.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}else if(Math.abs(a.currentTime-local)>.18){try{a.currentTime=Math.max(0,local)}catch(e){}}c.playing=true;}else{if(!c.audio.paused)c.audio.pause();c.playing=false;}}
+let audioOn=true,synthActiveClip=null;
+function startSynthetic(c){if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;const synth=window.speechSynthesis;synth.cancel();const u=new SpeechSynthesisUtterance(c.text),voices=synth.getVoices(),ru=voices.find(v=>/^ru([_-]|$)/i.test(v.lang))||voices.find(v=>/russian|рус/i.test(v.name));u.lang=ru?ru.lang:'ru-RU';if(ru)u.voice=ru;u.rate=c.role==='narrator'?.94:c.role==='vesper'?.91:c.role==='commentator'?1.13:1.04;u.pitch=c.role==='narrator'?.80:c.role==='vesper'?.82:c.role==='commentator'?1.15:1.02;u.volume=1;u.onend=()=>{if(synthActiveClip===c)synthActiveClip=null;};synthActiveClip=c;c.spoken=true;c.playing=true;synth.speak(u);}
+function syncAudio(t){const current=activeClip(t);for(const c of clips){const local=t-c.at;if(c.synthetic){if(audioOn&&current===c&&local>=0&&local<c.duration-.03){if(!c.spoken)startSynthetic(c);}else if(c.spoken){if(synthActiveClip===c){window.speechSynthesis.cancel();synthActiveClip=null;}c.spoken=false;c.playing=false;}continue;}
+ if(audioOn&&local>=0&&local<c.duration-.025){if(!c.ready||c.failed)continue;const a=c.audio;if(a.paused){try{a.currentTime=Math.max(0,local);const p=a.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}else if(Math.abs(a.currentTime-local)>.18){try{a.currentTime=Math.max(0,local)}catch(e){}}c.playing=true;}else{if(c.audio&&!c.audio.paused)c.audio.pause();c.playing=false;}}
 }
-function stopAudio(){clips.forEach(c=>{c.audio.pause();c.playing=false;});}
-function resetAudio(){clips.forEach(c=>{c.audio.pause();c.playing=false;try{c.audio.currentTime=0}catch(e){}});}
+function stopAudio(){clips.forEach(c=>{if(c.audio)c.audio.pause();c.playing=false;if(c.synthetic)c.spoken=false;});if(window.speechSynthesis){window.speechSynthesis.cancel();synthActiveClip=null;}}
+function resetAudio(){clips.forEach(c=>{if(c.audio){c.audio.pause();try{c.audio.currentTime=0}catch(e){}}c.playing=false;c.spoken=false;});if(window.speechSynthesis){window.speechSynthesis.cancel();synthActiveClip=null;}})
 function phoneme(text,p){const chars=text.toLowerCase(),i=Math.min(chars.length-1,Math.floor(clamp(p)*chars.length)),ch=chars[Math.max(0,i)];if(/[аояэеё]/.test(ch))return .44;if(/[ыу]/.test(ch))return .32;if(/[ию]/.test(ch))return .22;if(/[мбп]/.test(ch))return .035;if(/[вф]/.test(ch))return .11;if(/[шжщчсзц]/.test(ch))return .13;if(/[.,!?… ]/.test(ch))return .025;return .18;}
-function lipSync(t){const c=activeClip(t);let k=0,v=0;if(c&&c.role==='kai'){k=phoneme(c.text,(t-c.at)/c.duration);}if(c&&c.role==='vesper'){v=phoneme(c.text,(t-c.at)/c.duration);}kai.mouth.userData.setOpen(k);vesper.mouth.userData.setOpen(v);}
+function lipSync(t){const c=activeClip(t);let k=0,v=0,d=0,co=0;if(c){const p=(t-c.at)/c.duration;if(c.role==='kai')k=phoneme(c.text,p);if(c.role==='vesper')v=phoneme(c.text,p);if(c.role==='narrator')d=phoneme(c.text,p);if(c.role==='commentator')co=phoneme(c.text,p);}kai.mouth.userData.setOpen(k);vesper.mouth.userData.setOpen(v);diktor.mouth.userData.setOpen(d);commentator.mouth.userData.setOpen(co);}
 
 // Simple designed impacts and ambience, only after the user starts playback.
 let audioCtx=null,master=null,ambienceStarted=false,noiseBuffer=null;
@@ -733,7 +754,7 @@ function thud(time,low=55,peak=.22){if(!audioCtx||!master)return;const t=audioCt
 function sweep(time=0){if(!audioCtx||!master||!noiseBuffer)return;const t=audioCtx.currentTime,s=audioCtx.createBufferSource(),f=audioCtx.createBiquadFilter(),g=audioCtx.createGain();s.buffer=noiseBuffer;f.type='bandpass';f.frequency.setValueAtTime(230,t);f.frequency.exponentialRampToValueAtTime(2400,t+.65);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.72);s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+.75);}
 const sfx=[{at:11.2,type:'land'},{at:20.9,type:'hit'},{at:22.6,type:'glass'},{at:30.15,type:'rewind'},{at:45.1,type:'dash'},{at:49.0,type:'shock'},{at:56.0,type:'reveal'}];let sfxDone=new Set();function updateSfx(t){if(!audioOn)return;sfx.forEach((e,i)=>{if(t>=e.at&&!sfxDone.has(i)){sfxDone.add(i);if(e.type==='land'||e.type==='hit')thud(t,e.type==='hit'?42:58,e.type==='hit'?.28:.18);else sweep();}});}
 
-const duration=70;let playhead=0,lastNow=performance.now(),paused=false,started=false,lastShot=-1;
+const duration=100;let playhead=0,lastNow=performance.now(),paused=false,started=false,lastShot=-1;
 function tickClock(now){const dt=Math.min(.05,Math.max(0,(now-lastNow)/1000));lastNow=now;if(started&&!paused){let next=Math.min(duration,playhead+dt);const pending=clips.find(c=>next>=c.at&&next<c.at+c.duration&&!c.ready&&!c.failed);if(pending){playhead=Math.max(playhead,pending.at);startStatus.textContent=`ЖДУ ЗАГРУЗКУ РЕПЛИКИ: ${pending.label}`;}else playhead=next;}return dt;}
 function cameraTick(t){const idx=shots.findIndex(s=>t>=s.a&&t<s.b),shot=shots[Math.max(0,idx)];if(idx!==lastShot){lastShot=idx;document.getElementById('cam').textContent=shot.name;document.getElementById('chapter').textContent=`ОБРАТНЫЙ КАДР / НОЧНОЙ ПРОТОКОЛ · ${String(idx+1).padStart(2,'0')}`;}
  cameraUpdate(t,shot);
@@ -743,7 +764,7 @@ function animate(now){requestAnimationFrame(animate);const dt=tickClock(now),t=M
  const c=activeClip(t);const cap=document.getElementById('caption');if(c){const f=Math.min(1,(t-c.at)/.12,(c.at+c.duration-t)/.12);cap.style.opacity=String(Math.max(0,f));cap.innerHTML=`<small>${c.label}</small>${c.text.toUpperCase()}`;}else{cap.style.opacity='0';cap.innerHTML='';}
  document.getElementById('progress').style.width=(t/duration*100)+'%';
  const flash=(t>22.55&&t<22.82)?Math.max(0,.55-Math.abs(t-22.68)*3):(t>30.15&&t<30.45?.18*(1-(t-30.15)/.3):0);document.getElementById('flash').style.opacity=String(flash);
- document.getElementById('endcard').style.display=t>69.4?'grid':'none';
+ document.getElementById('endcard').style.display=t>99.25?'grid':'none';
  renderer.render(scene,camera);
 }
 
