@@ -229,6 +229,9 @@ function makeVesper(){
  const coreBack=new T.Mesh(new T.CylinderGeometry(.17,.17,.085,6),black);coreBack.rotation.x=Math.PI/2;core.add(coreBack);
  const coreLens=new T.Mesh(new T.OctahedronGeometry(.115,1),glow);coreLens.position.z=.055;core.add(coreLens);
  const coreRing=new T.Mesh(new T.TorusGeometry(.19,.022,10,48),copper);coreRing.position.z=.08;core.add(coreRing);
+ const surge=new T.Group();torso.add(surge);rig.surge=surge;
+ const surgeMat=mat(0xff315f,.22,.46,{transparent:true,opacity:.0,emissive:0xa80c35,emissiveIntensity:1.9});
+ for(let i=0;i<3;i++){const ring=new T.Mesh(new T.TorusGeometry(.78+i*.17,.018,8,72),surgeMat.clone());ring.rotation.x=Math.PI/2+(i-1)*.34;ring.rotation.y=(i-1)*.45;ring.position.y=.48;surge.add(ring);rig.orbit.push(ring);}
  for(let i=0;i<6;i++){const a=i*Math.PI/3;const ray=part(core,.045,.15,.035,ceramic,Math.cos(a)*.24,Math.sin(a)*.24,.02,.012);ray.rotation.z=a-Math.PI/2;}
  // High segmented collar, asymmetric shoulder armour and forearm guards.
  roundedPanel(torso,.90,.36,.66,black,0,.89,-.035,.13);
@@ -437,10 +440,10 @@ function track(keys,t){
  return V(cat(p0.x,p1.x,p2.x,p3.x,u),cat(p0.y,p1.y,p2.y,p3.y,u),cat(p0.z,p1.z,p2.z,p3.z,u));
 }
 function scalar(keys,t){if(t<=keys[0][0])return keys[0][1];if(t>=keys[keys.length-1][0])return keys[keys.length-1][1];let i=0;while(i<keys.length-2&&t>keys[i+1][0])i++;const u=smooth((t-keys[i][0])/(keys[i+1][0]-keys[i][0]));return mix(keys[i][1],keys[i+1][1],u);}
-const kaiPos=[[0,V(-2.2,1.51,1.5)],[5,V(-1.9,1.51,1.15)],[12,V(-1.85,1.51,1.0)],[18,V(-1.7,1.51,.6)],[20,V(-1.55,1.51,.4)],[21.5,V(-2.25,1.85,-1.2)],[23.2,V(-3.45,2.30,-5.7)],[25.2,V(-4.3,.82,-7.8)],[28.5,V(-4.4,.70,-7.9)],[30.15,V(-4.4,.70,-7.9)],[32,V(-3.8,1.55,-6.8)],[35,V(-2.8,2.65,-4.5)],[38,V(-1.9,1.8,-1.4)],[40,V(-1.7,1.51,.5)],[43,V(-1.7,1.51,.5)],[45,V(-2.65,1.51,.9)],[47,V(-.80,1.51,-.9)],[50,V(-.45,1.51,-1.25)],[56,V(-.45,1.51,-1.25)],[60,V(-.25,1.51,-1.1)],[70,V(-.25,1.51,-1.1)]];
-const vesperPos=[[0,V(2.3,1.51,-1.5)],[7,V(2.3,1.51,-1.5)],[9.2,V(2.5,5.6,-1.8)],[11.3,V(2.45,1.51,-1.7)],[13,V(1.75,1.51,-1.2)],[17,V(.85,1.51,-.4)],[19.4,V(.55,1.51,-.2)],[21.2,V(.20,1.58,-.45)],[23,V(.55,1.51,-.2)],[28,V(1.15,1.51,-.55)],[40,V(1.15,1.51,-.55)],[43,V(1.05,1.51,-.5)],[46,V(-.15,1.51,-.9)],[48,V(.55,1.51,-.5)],[52,V(1.2,1.51,-.2)],[56,V(1.25,1.51,-.2)],[64,V(1.15,1.51,-.2)],[70,V(1.15,1.51,-.2)]];
-const kaiYaw=[[0,.18],[12,.28],[19,.35],[25,.2],[30,.2],[40,.25],[43,.4],[46,1.25],[50,1.55],[60,1.4],[70,1.4]];
-const vesperYaw=[[0,-.55],[12,-.55],[17,-.72],[20,-.9],[23,-.55],[30,-.45],[42,-.45],[46,-1.1],[49,-.55],[56,-.6],[70,-.6]];
+const kaiPos=[[0,V(-2.2,1.51,1.5)],[5,V(-1.9,1.51,1.15)],[12,V(-1.85,1.51,1.0)],[18,V(-1.7,1.51,.6)],[20,V(-1.55,1.51,.4)],[21.5,V(-2.25,1.85,-1.2)],[23.2,V(-3.45,2.30,-5.7)],[25.2,V(-4.3,.82,-7.8)],[28.5,V(-4.4,.70,-7.9)],[30.15,V(-4.4,.70,-7.9)],[32,V(-3.8,1.55,-6.8)],[35,V(-2.8,2.65,-4.5)],[38,V(-1.9,1.8,-1.4)],[40,V(-1.7,1.51,.5)],[43,V(-1.7,1.51,.5)],[45,V(-2.65,1.51,.9)],[47,V(-.80,1.51,-.9)],[50,V(-.45,1.51,-1.25)],[56,V(-.45,1.51,-1.25)],[60,V(-.25,1.51,-1.1)],[70,V(-.25,1.51,-1.1)],[72,V(-.65,1.51,.1)],[75,V(-1.8,1.51,1.35)],[79,V(-2.05,1.51,1.1)],[83,V(-.85,3.15,.0)],[86,V(.0,2.55,-1.05)],[89,V(-.65,1.51,-.65)],[93,V(-1.35,1.51,.35)],[97,V(-1.2,1.51,.15)],[100,V(-1.2,1.51,.15)]];
+const vesperPos=[[0,V(2.3,1.51,-1.5)],[7,V(2.3,1.51,-1.5)],[9.2,V(2.5,5.6,-1.8)],[11.3,V(2.45,1.51,-1.7)],[13,V(1.75,1.51,-1.2)],[17,V(.85,1.51,-.4)],[19.4,V(.55,1.51,-.2)],[21.2,V(.20,1.58,-.45)],[23,V(.55,1.51,-.2)],[28,V(1.15,1.51,-.55)],[40,V(1.15,1.51,-.55)],[43,V(1.05,1.51,-.5)],[46,V(-.15,1.51,-.9)],[48,V(.55,1.51,-.5)],[52,V(1.2,1.51,-.2)],[56,V(1.25,1.51,-.2)],[64,V(1.15,1.51,-.2)],[70,V(1.15,1.51,-.2)],[72,V(.82,1.75,-.45)],[75,V(.05,2.45,-1.0)],[78,V(.40,1.51,-.55)],[82,V(1.9,2.45,.5)],[85,V(2.0,1.51,.55)],[89,V(1.8,1.51,-.2)],[93,V(1.65,1.51,-.2)],[97,V(1.65,1.51,-.2)],[100,V(1.65,1.51,-.2)]];
+const kaiYaw=[[0,.18],[12,.28],[19,.35],[25,.2],[30,.2],[40,.25],[43,.4],[46,1.25],[50,1.55],[60,1.4],[70,1.4],[75,.85],[83,-.4],[89,-1.1],[93,-.7],[100,-.7]];
+const vesperYaw=[[0,-.55],[12,-.55],[17,-.72],[20,-.9],[23,-.55],[30,-.45],[42,-.45],[46,-1.1],[49,-.55],[56,-.6],[70,-.6],[75,-.25],[82,.55],[89,-.4],[100,-.4]];
 
 function speakingAmount(t,role){const c=activeClip(t);if(!c||c.role!==role)return 0;const p=clamp((t-c.at)/c.duration);const chars=c.text.toLowerCase(),index=Math.min(chars.length-1,Math.floor(p*chars.length)),ch=chars[Math.max(0,index)];if(/[аояэеё]/.test(ch))return .44;if(/[ыу]/.test(ch))return .32;if(/[ию]/.test(ch))return .22;if(/[мбп]/.test(ch))return .035;if(/[вф]/.test(ch))return .11;if(/[шжщчсзц]/.test(ch))return .13;if(/[.,!?… ]/.test(ch))return .025;return .18;}
 function resetRig(r){r.root.rotation.set(0,0,0);r.torso.rotation.set(0,0,0);r.head.rotation.set(0,0,0);r.arms.forEach((a,i)=>a.rotation.set(0,0,i===0?-.035:.035));r.forearms.forEach((a)=>a.rotation.set(0,0,0));r.hands.forEach(a=>a.rotation.set(0,0,0));r.legs.forEach(a=>a.rotation.set(0,0,0));r.shins.forEach(a=>a.rotation.set(0,0,0));r.feet.forEach(a=>a.rotation.set(0,0,0));}
@@ -537,6 +540,8 @@ function animateVesper(t){
  const r=vesper;resetRig(r);r.root.position.copy(track(vesperPos,t));r.root.rotation.y=scalar(vesperYaw,t);
  const idle=1-smooth((t-13)/1.0);r.torso.rotation.x=Math.sin(t*1.8+1)*.018;r.torso.rotation.z=Math.sin(t*1.25)*.018*idle;r.head.rotation.y=Math.sin(t*.85+1)*.025;
  r.core.rotation.z=t*.75;r.core.scale.setScalar(1+Math.sin(t*2.4)*.035);
+ const surgePower=smooth((t-70.1)/1.25)*(1-smooth((t-91.0)/.9));
+ if(r.surge){r.surge.rotation.y=t*.85;r.surge.rotation.z=Math.sin(t*1.7)*.12;r.surge.scale.setScalar(.8+surgePower*.48+Math.sin(t*5)*surgePower*.06);r.orbit.forEach((o,i)=>{o.rotation.z=t*(i%2?-.7:.55);o.material.opacity=surgePower*(.16+i*.045);});}
  r.cape.rotation.z=Math.sin(t*2.2)*.07;r.cape.rotation.x=Math.sin(t*1.7)*.045;
  // Descent: tucked knees, arms open, then compress on landing and rise with a controlled swagger.
  const landing=smooth((t-9.2)/2.0);
@@ -572,7 +577,19 @@ function animateVesper(t){
  if(t>=49&&t<56){const shock=smooth((t-49.0)/.4)*(1-smooth((t-54.3)/.7));r.root.position.x+=.18*shock;r.root.rotation.z=.06*shock;r.torso.rotation.x=-.14*shock;r.head.rotation.x=.12*shock;r.head.rotation.y=.18*shock;
   r.arms[0].rotation.x-=.40*shock;r.arms[1].rotation.x-=.55*shock;r.arms[0].rotation.z-=.22*shock;r.arms[1].rotation.z+=.28*shock;r.forearms[0].rotation.x=-.18*shock;r.forearms[1].rotation.x=-.12*shock;
  }
- if(t>=56){const guard=smooth((t-56)/.6);r.arms[0].rotation.x-=.22*guard;r.arms[1].rotation.x-=.24*guard;r.forearms[0].rotation.x=-.30*guard;r.forearms[1].rotation.x=-.28*guard;}
+ if(t>=56&&t<70){const guard=smooth((t-56)/.6);r.arms[0].rotation.x-=.22*guard;r.arms[1].rotation.x-=.24*guard;r.forearms[0].rotation.x=-.30*guard;r.forearms[1].rotation.x=-.28*guard;}
+ // Second phase: he powers the armour, rushes in, launches above the arena, then charges a finishing strike.
+ if(t>=70){const power=smooth((t-70)/1.1),load=smooth((t-74.8)/.5)*(1-smooth((t-77.2)/.25)),rush=smooth((t-77.1)/.32)*(1-smooth((t-80.2)/.6)),leap=smooth((t-81.2)/.45)*(1-smooth((t-86.0)/.45)),land=smooth((t-85.8)/.4)*(1-smooth((t-89.3)/.6)),charge=smooth((t-91.0)/1.3);
+  r.torso.rotation.x=-.10*power-.28*load+.22*rush-.10*leap+.12*land;
+  r.torso.rotation.y=.18*Math.sin(t*2.1)*power+.36*load-.5*rush;
+  r.head.rotation.x=.08*power+.12*load-.10*leap;r.head.rotation.y=-.18*power;
+  r.arms[0].rotation.x=-.7*power-.9*load-1.05*rush+.72*charge;r.arms[1].rotation.x=-.62*power-.55*load-.8*rush+.9*charge;
+  r.arms[0].rotation.z=-.42*power-.32*load-.55*rush-.75*charge;r.arms[1].rotation.z=.42*power+.30*load+.55*rush+.75*charge;
+  r.forearms[0].rotation.x=-.35*power-.72*load-.55*rush-.8*charge;r.forearms[1].rotation.x=-.32*power-.65*load-.45*rush-.8*charge;
+  r.legs[0].rotation.x=.12*power+.35*load-.85*leap+.2*land;r.legs[1].rotation.x=.12*power+.18*load+.78*leap-.18*land;
+  r.shins[0].rotation.x=-.18*power-.25*load-.95*leap+.25*land;r.shins[1].rotation.x=-.18*power-.2*load-.75*leap+.2*land;
+  r.cape.rotation.z=Math.sin(t*4.5)*(.08+.18*power);r.cape.rotation.x=Math.sin(t*3.1)*(.06+.13*power);
+ }
  r.mouth.userData.setOpen(speakingAmount(t,'vesper'));
 }
 
