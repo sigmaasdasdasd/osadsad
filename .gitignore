@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+fish-voices.local.json
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.part
