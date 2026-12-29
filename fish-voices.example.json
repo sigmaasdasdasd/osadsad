@@ -1,0 +1,8 @@
+{
+  "voices": {
+    "kai": "PASTE_32_CHARACTER_VOICE_ID",
+    "vesper": "PASTE_32_CHARACTER_VOICE_ID",
+    "narrator": "PASTE_32_CHARACTER_VOICE_ID",
+    "commentator": "PASTE_32_CHARACTER_VOICE_ID"
+  }
+}
