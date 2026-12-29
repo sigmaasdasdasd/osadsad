@@ -29,6 +29,6 @@ jobs:
       - name: Install QA tools
         run: |
           npm install --no-save eslint@9 globals@16 parse5@7 playwright@1
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
       - name: Run static and browser QA
         run: node qa/animation-qa.mjs
