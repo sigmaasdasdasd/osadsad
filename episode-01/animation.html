@@ -727,7 +727,7 @@ const voicePlan=[
 const rawBase='https://raw.githubusercontent.com/sigmaasdasdasd/osadsad/main/';
 function audioSources(file){const encoded=file.split('/').map(encodeURIComponent).join('/');return [rawBase+encoded,'https://cdn.jsdelivr.net/gh/sigmaasdasdasd/osadsad@main/'+encoded,'https://github.com/sigmaasdasdasd/osadsad/raw/refs/heads/main/'+encoded];}
 let readyCount=0,failedCount=0;
-const clips=voicePlan.map((cue,index)=>{
+const clips=voicePlan.slice().sort((a,b)=>a.at-b.at).map((cue,index)=>{
  if(cue.tts){readyCount++;return {...cue,audio:null,sources:[],sourceIndex:0,ready:true,failed:false,playing:false,spoken:false,synthetic:true};}
  const audio=new Audio();audio.preload='auto';audio.volume=.98;audio.playsInline=true;
  const clip={...cue,audio,sources:audioSources(files[cue.key]),sourceIndex:0,ready:false,failed:false,playing:false,tries:0,synthetic:false};
@@ -742,12 +742,12 @@ function refreshAudioStatus(){const text=`АУДИО ${readyCount}/${clips.lengt
 refreshAudioStatus();
 function activeClip(t){return clips.find(c=>t>=c.at&&t<c.at+c.duration)||null;}
 let audioOn=true,synthActiveClip=null;
-function startSynthetic(c){if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;const synth=window.speechSynthesis;synth.cancel();const u=new SpeechSynthesisUtterance(c.text),voices=synth.getVoices(),ru=voices.find(v=>/^ru([_-]|$)/i.test(v.lang))||voices.find(v=>/russian|рус/i.test(v.name));u.lang=ru?ru.lang:'ru-RU';if(ru)u.voice=ru;u.rate=c.role==='narrator'?.94:c.role==='vesper'?.91:c.role==='commentator'?1.13:1.04;u.pitch=c.role==='narrator'?.80:c.role==='vesper'?.82:c.role==='commentator'?1.15:1.02;u.volume=1;u.onend=()=>{if(synthActiveClip===c)synthActiveClip=null;};synthActiveClip=c;c.spoken=true;c.playing=true;synth.speak(u);}
+function startSynthetic(c){if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;const synth=window.speechSynthesis;synth.cancel();const u=new SpeechSynthesisUtterance(c.text),voices=synth.getVoices(),ru=voices.find(v=>/^ru([_-]|$)/i.test(v.lang))||voices.find(v=>/russian|рус/i.test(v.name));u.lang=ru?ru.lang:'ru-RU';if(ru)u.voice=ru;u.rate=c.role==='narrator'?1.04:c.role==='vesper'?1.02:c.role==='commentator'?1.14:1.07;u.pitch=c.role==='narrator'?0.80:c.role==='vesper'?0.82:c.role==='commentator'?1.15:1.02;u.volume=1;u.onend=()=>{if(synthActiveClip===c)synthActiveClip=null;};synthActiveClip=c;c.spoken=true;c.playing=true;synth.speak(u);}
 function syncAudio(t){const current=activeClip(t);for(const c of clips){const local=t-c.at;if(c.synthetic){if(audioOn&&current===c&&local>=0&&local<c.duration-.03){if(!c.spoken)startSynthetic(c);}else if(c.spoken){if(synthActiveClip===c){window.speechSynthesis.cancel();synthActiveClip=null;}c.spoken=false;c.playing=false;}continue;}
  if(audioOn&&local>=0&&local<c.duration-.025){if(!c.ready||c.failed)continue;const a=c.audio;if(a.paused){try{a.currentTime=Math.max(0,local);const p=a.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}else if(Math.abs(a.currentTime-local)>.18){try{a.currentTime=Math.max(0,local)}catch(e){}}c.playing=true;}else{if(c.audio&&!c.audio.paused)c.audio.pause();c.playing=false;}}
 }
 function stopAudio(){clips.forEach(c=>{if(c.audio)c.audio.pause();c.playing=false;if(c.synthetic)c.spoken=false;});if(window.speechSynthesis){window.speechSynthesis.cancel();synthActiveClip=null;}}
-function resetAudio(){clips.forEach(c=>{if(c.audio){c.audio.pause();try{c.audio.currentTime=0}catch(e){}}c.playing=false;c.spoken=false;});if(window.speechSynthesis){window.speechSynthesis.cancel();synthActiveClip=null;}})
+function resetAudio(){clips.forEach(c=>{if(c.audio){c.audio.pause();try{c.audio.currentTime=0}catch(e){}}c.playing=false;c.spoken=false;});if(window.speechSynthesis){window.speechSynthesis.cancel();synthActiveClip=null;}}
 function phoneme(text,p){const chars=text.toLowerCase(),i=Math.min(chars.length-1,Math.floor(clamp(p)*chars.length)),ch=chars[Math.max(0,i)];if(/[аояэеё]/.test(ch))return .44;if(/[ыу]/.test(ch))return .32;if(/[ию]/.test(ch))return .22;if(/[мбп]/.test(ch))return .035;if(/[вф]/.test(ch))return .11;if(/[шжщчсзц]/.test(ch))return .13;if(/[.,!?… ]/.test(ch))return .025;return .18;}
 function lipSync(t){const c=activeClip(t);let k=0,v=0,d=0,co=0;if(c){const p=(t-c.at)/c.duration;if(c.role==='kai')k=phoneme(c.text,p);if(c.role==='vesper')v=phoneme(c.text,p);if(c.role==='narrator')d=phoneme(c.text,p);if(c.role==='commentator')co=phoneme(c.text,p);}kai.mouth.userData.setOpen(k);vesper.mouth.userData.setOpen(v);diktor.mouth.userData.setOpen(d);commentator.mouth.userData.setOpen(co);}
 
