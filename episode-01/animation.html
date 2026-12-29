@@ -534,6 +534,21 @@ function animateKai(t){
   r.arms[1].rotation.x-=.10*Math.sin(t*1.7);r.scarfTail.rotation.z+=Math.sin(t*2.8)*.045;
  }
  if(r.watch){r.watch.rotation.z=t*1.25;r.watch.scale.setScalar(1+((t>30.15&&t<40)||t>55?Math.sin(t*5)*.07:0));}
+ // The second half is a continuous action sequence: retreat, low dodge, aerial escape, precise landing and a time-lock stance.
+ if(t>=70){const retreat=smooth((t-70)/.35)*(1-smooth((t-75.0)/.35)),duck=smooth((t-75.0)/.25)*(1-smooth((t-79.0)/.4)),jump=smooth((t-81.6)/.28)*(1-smooth((t-88.9)/.45)),land=smooth((t-88.6)/.35)*(1-smooth((t-91.3)/.45)),lock=smooth((t-91.1)/1.2);
+  r.root.rotation.z=.12*retreat-.34*duck+.10*jump;
+  r.torso.rotation.x=-.16*retreat+.48*duck-.24*jump+.08*land;
+  r.torso.rotation.y=-.12*retreat+.28*duck-.22*jump;
+  r.head.rotation.x=.12*retreat-.28*duck+.10*jump;r.head.rotation.y=-.12*retreat+.18*duck;
+  r.arms[0].rotation.x=-.35*retreat-.90*duck-.95*jump-.75*lock;r.arms[1].rotation.x=-.55*retreat-.68*duck-.72*jump-.82*lock;
+  r.arms[0].rotation.z=-.42*retreat-.72*duck-.60*jump-.65*lock;r.arms[1].rotation.z=.40*retreat+.68*duck+.65*jump+.62*lock;
+  r.forearms[0].rotation.x=-.42*retreat-.65*duck-.72*jump-.75*lock;r.forearms[1].rotation.x=-.30*retreat-.58*duck-.65*jump-.74*lock;
+  r.legs[0].rotation.x=.10*retreat+.62*duck-.92*jump+.18*land;r.legs[1].rotation.x=-.08*retreat+.26*duck+.82*jump-.16*land;
+  r.shins[0].rotation.x=.18*duck-.78*jump+.15*land;r.shins[1].rotation.x=.12*duck-.72*jump+.12*land;
+  r.feet[0].rotation.x=-.20*jump;r.feet[1].rotation.x=.18*jump;
+  r.hands[0].rotation.z=-.12*lock;r.hands[1].rotation.z=.12*lock;
+  r.scarfTail.rotation.z+=Math.sin(t*7.2)*(.05+.13*duck+.16*jump);
+ }
  r.mouth.userData.setOpen(speakingAmount(t,'kai'));
 }
 function animateVesper(t){
@@ -593,10 +608,28 @@ function animateVesper(t){
  r.mouth.userData.setOpen(speakingAmount(t,'vesper'));
 }
 
+function animateHosts(t){
+ resetRig(diktor);diktor.root.position.set(6.05,1.90,-4.35);diktor.root.rotation.y=-.92;
+ const ds=speakingAmount(t,'narrator'),dgest=smooth(ds*2.2);
+ diktor.torso.rotation.z=Math.sin(t*1.7)*.018;diktor.head.rotation.y=Math.sin(t*.7)*.035;
+ diktor.arms[0].rotation.x=-.10-dgest*.5;diktor.arms[1].rotation.x=-.08-dgest*.18;
+ diktor.arms[0].rotation.z=-.18-dgest*.22;diktor.arms[1].rotation.z=.18+dgest*.22;
+ diktor.forearms[0].rotation.x=-.32-dgest*.28;diktor.forearms[1].rotation.x=-.25;
+ diktor.halo.rotation.z=Math.sin(t*1.1)*.07;diktor.halo.rotation.y=t*.16;
+ diktor.mouth.userData.setOpen(ds*.8);
+ resetRig(commentator);commentator.root.position.set(8.05,1.90,-4.35);commentator.root.rotation.y=-.92;
+ const cs=speakingAmount(t,'commentator'),excite=smooth(cs*2.5);
+ commentator.torso.rotation.x=-.02+Math.sin(t*2.4)*.016;commentator.head.rotation.y=Math.sin(t*1.4)*.045;
+ commentator.arms[0].rotation.x=-.2-excite*.75;commentator.arms[0].rotation.z=-.30-excite*.28;
+ commentator.forearms[0].rotation.x=-.28-excite*.65;commentator.hands[0].rotation.z=-.22-excite*.16;
+ commentator.arms[1].rotation.x=-.14+Math.sin(t*2.1)*.08;commentator.forearms[1].rotation.x=-.18;
+ commentator.headphones.forEach((h,i)=>{h.rotation.z=Math.sin(t*1.8+i)*.025;});
+ commentator.mouth.userData.setOpen(cs*.8);
+}
 // ---------- CAMERA AND SHOT DESIGN ----------
 const shots=[
  {a:0,b:8.4,name:'CAM 01 · NIGHT CIRCUIT',from:V(-2.8,3.2,8.3),to:V(-1.7,2.65,7.2),lookA:V(-1.4,1.7,.2),lookB:V(-1.25,1.8,.1),fov:39},
- {a:8.4,b:13,name:'CAM 02 · THE ARRIVAL',from:V(4.0,5.4,8.0),to:V(2.6,3.7,6.6),lookA:V(2.1,2.0,-1.5),lookB:V(1.9,2.0,-1.2),fov:37},
+ {a:8.4,b:13,name:'CAM 02 · BROADCAST BALCONY',from:V(7.0,4.0,3.2),to:V(7.0,3.2,2.0),lookA:V(7.0,2.35,-4.5),lookB:V(7.0,2.45,-4.5),fov:39},
  {a:13,b:19,name:'CAM 03 · FACE TO FACE',from:V(2.7,2.9,5.8),to:V(1.9,2.7,5.1),lookA:V(.1,1.9,.1),lookB:V(-.1,1.9,0),fov:42},
  {a:19,b:25.1,name:'CAM 04 · IMPACT',from:V(3.2,3.9,6.4),to:V(-.2,3.0,5.8),lookA:V(-1.0,1.8,-.7),lookB:V(-3.1,1.8,-2.8),fov:40},
  {a:25.1,b:30.15,name:'CAM 05 · THE FALL',from:V(-1.5,2.2,3.9),to:V(-3.1,1.8,2.2),lookA:V(-3.8,.8,-6.8),lookB:V(-4.1,.9,-7.4),fov:44},
@@ -604,7 +637,13 @@ const shots=[
  {a:40,b:49,name:'CAM 07 · SECOND ATTACK',from:V(2.2,3.0,6.2),to:V(1.4,2.8,5.2),lookA:V(.1,1.8,-.2),lookB:V(-.4,1.8,-.6),fov:42},
  {a:49,b:56,name:'CAM 08 · VESPER SHOCK',from:V(3.0,3.1,5.5),to:V(2.0,2.9,4.8),lookA:V(1.0,1.9,-.5),lookB:V(1.1,1.9,-.4),fov:40},
  {a:56,b:64.5,name:'CAM 09 · THE CHRONOMETER',from:V(-.5,2.7,5.0),to:V(-.3,2.45,4.1),lookA:V(-.5,1.7,-.4),lookB:V(-.3,1.8,-.5),fov:42},
- {a:64.5,b:70,name:'CAM 10 · TO BE CONTINUED',from:V(0,4.6,8.2),to:V(0,4.0,7.2),lookA:V(0,1.7,-.2),lookB:V(0,1.6,-.2),fov:39}
+ {a:64.5,b:70,name:'CAM 10 · THE FIRST AWAKENING',from:V(-.5,3.1,5.8),to:V(.2,2.7,4.8),lookA:V(.2,1.8,-.4),lookB:V(.5,1.8,-.3),fov:40},
+ {a:70,b:75,name:'CAM 11 · PHASE TWO',from:V(1.7,3.4,5.2),to:V(1.2,2.8,4.4),lookA:V(1.0,1.8,-.3),lookB:V(.8,2.0,-.4),fov:40},
+ {a:75,b:81,name:'CAM 12 · REDLINE',from:V(4.8,3.0,4.0),to:V(3.0,2.7,3.2),lookA:V(.1,1.8,0),lookB:V(.4,2.0,-.2),fov:43},
+ {a:81,b:86,name:'CAM 13 · AIRBORNE',from:V(2.0,6.4,7.2),to:V(.6,4.8,5.4),lookA:V(.2,2.0,-.3),lookB:V(.2,2.0,-.3),fov:46},
+ {a:86,b:91,name:'CAM 14 · THE LANDING',from:V(-.7,2.8,4.6),to:V(-.4,2.5,3.9),lookA:V(-.4,1.8,-.3),lookB:V(-.2,1.8,-.2),fov:39},
+ {a:91,b:96,name:'CAM 15 · TIME LOCK',from:V(-1.0,4.8,6.4),to:V(0,3.8,5.8),lookA:V(.1,1.9,-.2),lookB:V(.1,2.0,-.2),fov:42},
+ {a:96,b:100,name:'CAM 16 · CLIFFHANGER',from:V(2.0,3.0,4.5),to:V(1.4,2.6,3.4),lookA:V(.4,1.9,-.1),lookB:V(.3,1.9,-.2),fov:38}
 ];
 function getShot(t){return shots.findIndex(s=>t>=s.a&&t<s.b);}
 function cameraUpdate(t,shot){const u=smooth((t-shot.a)/(shot.b-shot.a));const p=shot.from.clone().lerp(shot.to,u),look=shot.lookA.clone().lerp(shot.lookB,u);
@@ -617,7 +656,7 @@ function cameraUpdate(t,shot){const u=smooth((t-shot.a)/(shot.b-shot.a));const p
 
 // ---------- EFFECTS ----------
 function updateRain(t){const o=new T.Object3D();rainDrops.forEach((d,i)=>{const y=7-((t*8+d.phase*1.4)%13);o.position.set(d.x+Math.sin(t*.5+d.phase)*.18,y,d.z);o.rotation.set(0,0,.12);o.updateMatrix();rain.setMatrixAt(i,o.matrix);});rain.instanceMatrix.needsUpdate=true;}
-function updateCrowd(t){const o=new T.Object3D(),local=new T.Matrix4(),worldM=new T.Matrix4();crowdData.forEach((u,i)=>{const x=Math.cos(u.a)*u.r,z=Math.sin(u.a)*u.r,cheer=(t>9&&t<17)?.8:(t>21&&t<30)?.5:(t>43&&t<55)?.9:.16,bob=Math.abs(Math.sin(t*2.1+u.phase))*.035*cheer,yaw=u.yaw+Math.sin(t*.8+u.phase)*.035;
+function updateCrowd(t){const o=new T.Object3D(),local=new T.Matrix4(),worldM=new T.Matrix4();crowdData.forEach((u,i)=>{const x=Math.cos(u.a)*u.r,z=Math.sin(u.a)*u.r,cheer=(t>9&&t<17)?.8:(t>21&&t<30)?.5:(t>43&&t<55)?.9:(t>75&&t<91)?.95:.16,bob=Math.abs(Math.sin(t*2.1+u.phase))*.035*cheer,yaw=u.yaw+Math.sin(t*.8+u.phase)*.035;
  o.position.set(x,-.20+u.h*.30+bob,z);o.rotation.set(0,yaw,0);o.scale.set(1,1,1);o.updateMatrix();crowdBodies.setMatrixAt(i,o.matrix);
  o.position.set(x,-.20+u.h*.72+bob,z);o.rotation.set(0,yaw,0);o.scale.set(.125,.14,.12);o.updateMatrix();crowdHeads.setMatrixAt(i,o.matrix);
  const lz=-.10-Math.max(0,Math.sin(t*4.1+u.phase))*.60*cheer,rz=.10+Math.max(0,Math.cos(t*4.6+u.phase))*.60*cheer;
@@ -631,7 +670,7 @@ function updateGlass(t){
 }
 function updateDust(t){const age=t-11.1,active=(t>10.9&&t<13.2)||(t>24.4&&t<28)||(t>30.15&&t<33);const strength=active? (t<13.2?Math.max(0,1-Math.abs(t-11.4)/1.6):t<30?Math.max(0,1-Math.abs(t-25.1)/2.9):Math.max(0,1-(t-30.15)/2.8)):0;
  dustCloud.position.copy(t>24&&t<30?kai.root.position:vesper.root.position);dust.forEach((p)=>{const d=p.userData,a=d.phase+t*d.speed;const radius=d.rad*(.6+strength*2.4);p.position.set(Math.cos(a)*radius,.05+Math.abs(Math.sin(a*1.3))*strength*1.0,Math.sin(a)*radius);p.scale.setScalar(.45+strength*1.8);p.material.opacity=strength*.20;});}
-function updateSparks(t){const active=(t>19&&t<24)||(t>30.15&&t<39)||(t>44&&t<52)||(t>55&&t<64);const power=active?1:0;const center=t>55?kai.root.position.clone().add(V(-.2,1.05,.35)):t>44?vesper.root.position.clone().add(V(.2,1.7,.3)):t>30.15&&t<39?kai.root.position.clone().add(V(0,1,0)):vesper.root.position.clone().add(V(0,1.7,.1));const o=new T.Object3D();for(let i=0;i<sparkCount;i++){const a=i*2.399+t*(i%2?1.7:-1.25),r=.35+(i%13)*.055;o.visible=power>.1;o.position.set(center.x+Math.cos(a)*r,center.y+Math.sin(a*1.23)*r,center.z+Math.sin(a)*r*.6);o.scale.setScalar(power>.1?.55+power*.7*(.5+.5*Math.sin(t*8+i)):.0001);o.updateMatrix();sparkParts.setMatrixAt(i,o.matrix);}sparkParts.instanceMatrix.needsUpdate=true;}
+function updateSparks(t){const active=(t>19&&t<24)||(t>30.15&&t<39)||(t>44&&t<52)||(t>55&&t<64)||(t>70&&t<100);const power=active?1:0;const center=t>91?kai.root.position.clone().add(V(0,1.1,.25)):t>70?vesper.root.position.clone().add(V(.1,1.65,.2)):t>55?kai.root.position.clone().add(V(-.2,1.05,.35)):t>44?vesper.root.position.clone().add(V(.2,1.7,.3)):t>30.15&&t<39?kai.root.position.clone().add(V(0,1,0)):vesper.root.position.clone().add(V(0,1.7,.1));const o=new T.Object3D();for(let i=0;i<sparkCount;i++){const a=i*2.399+t*(i%2?1.7:-1.25),r=.35+(i%13)*.055;o.visible=power>.1;o.position.set(center.x+Math.cos(a)*r,center.y+Math.sin(a*1.23)*r,center.z+Math.sin(a)*r*.6);o.scale.setScalar(power>.1?.55+power*.7*(.5+.5*Math.sin(t*8+i)):.0001);o.updateMatrix();sparkParts.setMatrixAt(i,o.matrix);}sparkParts.instanceMatrix.needsUpdate=true;}
 function updateLights(t){warm.intensity=(t>8.5&&t<24?1.55:1.15)+(t>43&&t<55?.35:0);kaiGlow.intensity=(t>30&&t<40?1.7:t>55?1.1:.18)+Math.sin(t*6)*.08;vesperGlow.intensity=(t>17&&t<25?1.3:t>43&&t<55?1.0:.25)+Math.sin(t*5+1)*.08;spotLights.forEach(s=>{s.beam.material.opacity=.035+.02*Math.sin(t*.7+s.phase);s.lamp.material.emissiveIntensity=.7+.3*Math.sin(t*2+s.phase);});}
 
 // ---------- VOICE TIMELINE: one MP3 per phrase, retry mirrors, explicit ready/error states ----------
@@ -700,7 +739,7 @@ function cameraTick(t){const idx=shots.findIndex(s=>t>=s.a&&t<s.b),shot=shots[Ma
  cameraUpdate(t,shot);
 }
 function animate(now){requestAnimationFrame(animate);const dt=tickClock(now),t=Math.min(playhead,duration-.001);
- animateKai(t);animateVesper(t);cameraTick(t);updateCrowd(t);updateRain(t);updateGlass(t);updateDust(t);updateSparks(t);updateLights(t);syncAudio(t);lipSync(t);updateSfx(t);
+ animateKai(t);animateVesper(t);animateHosts(t);cameraTick(t);updateCrowd(t);updateRain(t);updateGlass(t);updateDust(t);updateSparks(t);updateLights(t);syncAudio(t);lipSync(t);updateSfx(t);
  const c=activeClip(t);const cap=document.getElementById('caption');if(c){const f=Math.min(1,(t-c.at)/.12,(c.at+c.duration-t)/.12);cap.style.opacity=String(Math.max(0,f));cap.innerHTML=`<small>${c.label}</small>${c.text.toUpperCase()}`;}else{cap.style.opacity='0';cap.innerHTML='';}
  document.getElementById('progress').style.width=(t/duration*100)+'%';
  const flash=(t>22.55&&t<22.82)?Math.max(0,.55-Math.abs(t-22.68)*3):(t>30.15&&t<30.45?.18*(1-(t-30.15)/.3):0);document.getElementById('flash').style.opacity=String(flash);
