@@ -68,7 +68,7 @@ if (lintErrors.length) {
 
 // 3) Dialogue file references and time overlap checks.
 const filesStart = js.indexOf("const files={");
-const filesEnd = js.indexOf("\\n};", filesStart);
+const filesEnd = js.indexOf("\n};", filesStart);
 check(filesStart >= 0 && filesEnd > filesStart, "Не найдена таблица аудиофайлов.");
 const fileBlock = js.slice(filesStart, filesEnd);
 const audioFiles = [...fileBlock.matchAll(/([A-Za-z0-9_]+):'([^']+\.mp3)'/g)];
