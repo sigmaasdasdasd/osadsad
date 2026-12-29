@@ -1,0 +1,139 @@
+{
+  "title": "Обратный кадр · очередь Fish Audio",
+  "model": "s3-pro",
+  "lines": [
+    {
+      "id": "commentator_01",
+      "role": "commentator",
+      "text": "Веспер не проигрывал. Ни одному сопернику.",
+      "direction": "[energetic live sports commentator, confident, clear articulation]",
+      "file": "Дерзкий-Парень-2026-12-29-19-46-Веспер-не-проигрывал.-Ни-одному-сопернику.mp3"
+    },
+    {
+      "id": "kai_01",
+      "role": "kai",
+      "text": "Тогда не промахнись.",
+      "direction": "[young male voice, quiet confidence, dry wit]",
+      "file": "Дерзкий-Парень-2026-12-29-19-47-Тогда-не-промахнись.mp3"
+    },
+    {
+      "id": "commentator_02",
+      "role": "commentator",
+      "text": "Первый удар! Ноль не успел защититься!",
+      "direction": "[urgent sports commentator, fast, shocked]",
+      "file": "Дерзкий-Парень-2026-12-29-19-46-Первый-удар!-Ноль-не-успел-защититься!.mp3"
+    },
+    {
+      "id": "kai_02",
+      "role": "kai",
+      "text": "Вставай... ВСТАВАЙ!",
+      "direction": "[young male voice, breathless, desperate, shouting the final word]",
+      "file": "Дерзкий-Парень-2026-12-29-19-48-Вставай...-ВСТАВАЙ!.mp3"
+    },
+    {
+      "id": "narrator_01",
+      "role": "narrator",
+      "text": "Время вернуло ему не силу. Выбор.",
+      "direction": "[deep cinematic narrator, ominous, measured, dramatic pause]",
+      "file": "Дерзкий-Парень-2026-12-29-19-49-Время-вернуло-ему-не-силу.-Выбор.mp3"
+    },
+    {
+      "id": "commentator_03",
+      "role": "commentator",
+      "text": "Он поднялся! Такого ещё не было!",
+      "direction": "[excited sports commentator, amazed, rising energy]",
+      "file": "Дерзкий-Парень-2026-12-29-19-46-Он-поднялся!-Такого-ещё-не-было!.mp3"
+    },
+    {
+      "id": "commentator_04",
+      "role": "commentator",
+      "text": "Он читает каждое движение Веспера!",
+      "direction": "[excited sports commentator, quick, astonished]",
+      "file": "Дерзкий-Парень-2026-12-29-19-47-Он-читает-каждое-движение-Веспера!.mp3"
+    },
+    {
+      "id": "narrator_02",
+      "role": "narrator",
+      "text": "Зафиксирована временная аномалия.",
+      "direction": "[deep cinematic narrator, artificial calm, ominous]",
+      "file": "Дерзкий-Парень-2026-12-29-19-49-Зафиксирована-временная-аномалия.mp3"
+    },
+    {
+      "id": "commentator_05",
+      "role": "commentator",
+      "text": "Он вернулся?!",
+      "direction": "[sports commentator, stunned disbelief, short outburst]",
+      "file": "Дерзкий-Парень-2026-12-29-19-47-Он-вернулся!.mp3"
+    },
+    {
+      "id": "vesper_01",
+      "role": "vesper",
+      "text": "Ты заставил меня разбудить броню.",
+      "direction": "[low male voice, cold menace, restrained anger]",
+      "file": "Дерзкий-Парень-2026-12-29-19-48-Ты-заставил-меня-разбудить-броню.mp3"
+    },
+    {
+      "id": "vesper_02",
+      "role": "vesper",
+      "text": "Это был разогрев. Теперь начинается бой.",
+      "direction": "[low male voice, arrogant, controlled threat, deliberate pause]",
+      "file": "Дерзкий-Парень-2026-12-29-19-48-Это-был-разогрев.-Теперь-начинается-бой.mp3"
+    },
+    {
+      "id": "kai_03",
+      "role": "kai",
+      "text": "Тогда хватит разминки.",
+      "direction": "[young male voice, determined, calm before a fight]",
+      "file": "Дерзкий-Парень-2026-12-29-19-48-Тогда-хватит-разминки.mp3"
+    },
+    {
+      "id": "narrator_03",
+      "role": "narrator",
+      "text": "Энергия Веспера превысила лимит арены.",
+      "direction": "[deep cinematic narrator, urgent system warning, controlled]",
+      "file": "Дерзкий-Парень-2026-12-29-19-49-Энергия-Веспера-превысила-лимит-арены.mp3"
+    },
+    {
+      "id": "commentator_06",
+      "role": "commentator",
+      "text": "Он идёт прямо на него! Ноль, уходи!",
+      "direction": "[sports commentator, alarmed, shouting over arena noise]",
+      "file": "Дерзкий-Парень-2026-12-29-19-47-Он-идёт-прямо-на-него!-Ноль,-уходи!.mp3"
+    },
+    {
+      "id": "vesper_04",
+      "role": "vesper",
+      "text": "Поздно. Ты уже в радиусе.",
+      "direction": "[low male voice, whispered threat, cold and certain]",
+      "file": "Дерзкий-Парень-2026-12-29-19-49-Поздно.-Ты-уже-в-радиусе.mp3"
+    },
+    {
+      "id": "kai_04",
+      "role": "kai",
+      "text": "Не отступлю. Не в этот раз.",
+      "direction": "[young male voice, strained but unwavering, emphatic]",
+      "file": "Дерзкий-Парень-2026-12-29-19-48-Не-отступлю.-Не-в-этот-раз.mp3"
+    },
+    {
+      "id": "commentator_07",
+      "role": "commentator",
+      "text": "Осколки замерли в воздухе! Как?!",
+      "direction": "[sports commentator, breathless disbelief, fast]",
+      "file": "Дерзкий-Парень-2026-12-29-19-47-Осколки-замерли-в-воздухе!-Как!.mp3"
+    },
+    {
+      "id": "narrator_04",
+      "role": "narrator",
+      "text": "Время остановилось. Кто-то ещё движется.",
+      "direction": "[deep cinematic narrator, hushed suspense, ominous]",
+      "file": "Дерзкий-Парень-2026-12-29-19-50-Время-остановилось.-Кто-то-ещё-движется.mp3"
+    },
+    {
+      "id": "vesper_05",
+      "role": "vesper",
+      "text": "Кто ты такой?",
+      "direction": "[low male voice, shaken, barely hiding fear]",
+      "file": "Дерзкий-Парень-2026-12-29-19-49-Кто-ты-такой.mp3"
+    }
+  ]
+}
